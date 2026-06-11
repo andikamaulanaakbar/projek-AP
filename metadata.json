@@ -1,0 +1,6 @@
+{
+  "name": "UMB Lost and Found",
+  "description": "Sistem Pelacak Barang Hilang & Ditemukan Universitas Mayasari Bakti",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
