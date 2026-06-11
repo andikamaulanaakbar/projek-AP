@@ -320,8 +320,71 @@ export default function App() {
   return (
     <div id="container-root" className="bg-umb-bg text-gray-100 min-h-screen flex flex-col md:flex-row antialiased">
       
+      {/* MOBILE HEADER */}
+      <header className="flex md:hidden items-center justify-between bg-[#142421] border-b border-[#1b322d] px-5 py-3.5 sticky top-0 z-40 shadow-md">
+        <div className="flex items-center space-x-3">
+          <div className="w-8 h-8 bg-[#00875a] rounded-lg flex items-center justify-center shadow-md shadow-[#00875a]/20 border border-[#ffc72c]/20">
+            <Shield className="w-4.5 h-4.5 text-[#ffc72c]" />
+          </div>
+          <div>
+            <h1 className="text-white font-black text-xs tracking-wider">PORTAL KEAMANAN</h1>
+            <p className="text-[8px] text-[#ffc72c] font-black uppercase tracking-widest mt-0.5">UMB Lost & Found</p>
+          </div>
+        </div>
+        <div className="px-2.5 py-1 text-[9px] font-mono rounded-full border bg-[#0b1311] border-[#1b322d] text-[#ffc72c] uppercase font-bold tracking-wider">
+          {activeTab === 'dashboard' && "Dashboard"}
+          {activeTab === 'lapor-kehilangan' && "Lapor Hilang"}
+          {activeTab === 'lapor-penemuan' && "Lapor Temu"}
+          {activeTab === 'pencarian' && "Linear Scan"}
+          {activeTab === 'pos-keamanan' && (adminAccess ? "Pos Admin" : "Akses Admin")}
+        </div>
+      </header>
+
+      {/* MOBILE BOTTOM NAVIGATION */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-[#142421]/95 backdrop-blur-md border-t border-[#1b322d] py-2 px-1 flex justify-around items-center md:hidden z-45 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
+        <button
+          onClick={() => { setActiveTab('dashboard'); muatStatistikDanInventaris(); }}
+          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${activeTab === 'dashboard' ? 'text-[#ffc72c]' : 'text-gray-400 hover:text-white'}`}
+        >
+          <LayoutDashboard className="w-5 h-5" />
+          <span className="text-[10px] mt-1 font-bold">Dashboard</span>
+        </button>
+        
+        <button
+          onClick={() => setActiveTab('lapor-kehilangan')}
+          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${activeTab === 'lapor-kehilangan' ? 'text-[#ffc72c]' : 'text-gray-400 hover:text-white'}`}
+        >
+          <PackageX className="w-5 h-5" />
+          <span className="text-[10px] mt-1 font-bold">Hilang</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('lapor-penemuan')}
+          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${activeTab === 'lapor-penemuan' ? 'text-[#ffc72c]' : 'text-gray-400 hover:text-white'}`}
+        >
+          <Handshake className="w-5 h-5" />
+          <span className="text-[10px] mt-1 font-bold">Temu</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('pencarian')}
+          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${activeTab === 'pencarian' ? 'text-[#ffc72c]' : 'text-gray-400 hover:text-white'}`}
+        >
+          <Search className="w-5 h-5" />
+          <span className="text-[10px] mt-1 font-bold">Scan</span>
+        </button>
+
+        <button
+          onClick={() => { setActiveTab('pos-keamanan'); if (adminAccess) muatAuditLogs(); }}
+          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${activeTab === 'pos-keamanan' ? 'text-[#ffc72c]' : 'text-gray-400'}`}
+        >
+          <Lock className="w-5 h-5" />
+          <span className="text-[10px] mt-1 font-bold">Admin</span>
+        </button>
+      </nav>
+
       {/* SIDEBAR */}
-      <aside className="w-full md:w-64 bg-[#142421] flex flex-col justify-between border-r border-[#1b322d] shrink-0 font-sans shadow-2xl">
+      <aside className="hidden md:flex w-full md:w-64 bg-[#142421] flex-col justify-between border-r border-[#1b322d] shrink-0 font-sans shadow-2xl">
         <div className="p-6">
           <div className="flex flex-col items-center mb-8 border-b border-[#1b322d] pb-6">
             <div className="w-16 h-16 bg-[#00875a] rounded-xl flex items-center justify-center mb-3 shadow-lg shadow-[#00875a]/20 border border-[#ffc72c]/30">
@@ -379,14 +442,14 @@ export default function App() {
       </aside>
 
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 p-6 md:p-10 flex flex-col font-sans overflow-x-hidden">
+      <main className="flex-1 p-4 md:p-10 flex flex-col font-sans overflow-x-hidden pb-24 md:pb-10">
         
         {/* HEADER BRANDING BANNER */}
-        <header className="bg-[#142421] border border-[#1b322d] rounded-2xl p-6 mb-8 shadow-xl">
+        <header className="bg-[#142421] border border-[#1b322d] rounded-2xl p-4 md:p-6 mb-6 md:mb-8 shadow-xl">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-[11px] font-bold tracking-widest text-[#ffc72c] uppercase">UNIVERSITAS MAYASARI BAKTI</h2>
-              <h3 className="text-xl md:text-2xl font-extrabold text-white mt-0.5">Sistem Pelacak Barang Hilang &amp; Ditemukan</h3>
+              <h3 className="text-lg md:text-2xl font-extrabold text-white mt-0.5">Sistem Pelacak Barang Hilang &amp; Ditemukan</h3>
             </div>
             <div className="flex items-center space-x-3 self-start md:self-auto bg-[#0b1311] border border-[#1b322d] px-4 py-1.5 rounded-xl">
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
@@ -473,17 +536,18 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* DESKTOP VIEW - TABLE */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-[#1b322d] text-[#ffc72c] font-bold text-xs uppercase bg-black/25">
                       <th className="p-4">ID</th>
-                      <th class="p-4">Nama Barang</th>
-                      <th class="p-4">Kategori</th>
-                      <th class="p-4">Jenis</th>
-                      <th class="p-4">Detail Lokasi</th>
-                      <th class="p-4">Tanggal Lapor</th>
-                      <th class="p-4">Status</th>
+                      <th className="p-4">Nama Barang</th>
+                      <th className="p-4">Kategori</th>
+                      <th className="p-4">Jenis</th>
+                      <th className="p-4">Detail Lokasi</th>
+                      <th className="p-4">Tanggal Lapor</th>
+                      <th className="p-4">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#1b322d]/40">
@@ -520,6 +584,59 @@ export default function App() {
                     )}
                   </tbody>
                 </table>
+              </div>
+
+              {/* MOBILE VIEW - CARDS */}
+              <div className="block md:hidden divide-y divide-[#1b322d]/40">
+                {inventaris.length === 0 ? (
+                  <p className="p-8 text-center text-gray-500 text-sm">
+                    Database kosong. Belum ada laporan terdaftar.
+                  </p>
+                ) : (
+                  inventaris.map((item, index) => {
+                    const isClaimed = item.status === 'Sudah Diambil';
+                    const isMatched = item.status === 'Ditemukan/Matched';
+                    return (
+                      <div key={item.id_barang || index} className="p-4 space-y-3 bg-[#11201d]/10 hover:bg-[#11201d]/30 transition">
+                        <div className="flex justify-between items-start gap-2">
+                          <span className="font-mono font-extrabold text-xs text-[#ffc72c] bg-[#1a2e2a] px-2.5 py-0.5 rounded border border-[#ffc72c]/20">
+                            {item.id_barang}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${isClaimed ? 'text-emerald-400 bg-emerald-950/40 border-emerald-900/30' : isMatched ? 'text-yellow-400 bg-yellow-950/40 border-yellow-900/30' : 'text-red-400 bg-red-950/40 border-red-900/30'}`}>
+                            {isClaimed ? '🟢 Diambil' : isMatched ? '🟡 Matched' : '🔴 Belum Diambil'}
+                          </span>
+                        </div>
+                        
+                        <div>
+                          <p className="text-white font-extrabold text-sm">{item.nama_barang}</p>
+                          <div className="flex flex-wrap gap-2 mt-1.5">
+                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md border border-[#1b322d]/40">
+                              {item.kategori}
+                            </span>
+                            <span className={`text-[10px] font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md border border-[#1b322d]/40 ${item.jenis_laporan === 'Kehilangan' ? 'text-sky-400' : 'text-emerald-400'}`}>
+                              Laporan: {item.jenis_laporan}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="bg-black/20 p-2.5 rounded-lg border border-[#1b322d]/40 text-xs text-gray-300 space-y-1 font-medium">
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Lokasi:</span>
+                            <span>{item.lokasi_ditemukan_atau_hilang}</span>
+                          </div>
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Tanggal:</span>
+                            <span className="font-mono text-gray-400">{item.tanggal}</span>
+                          </div>
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Lapor:</span>
+                            <span>{item.nama_pelapor} {item.kontak && `(${item.kontak})`}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </div>
@@ -726,17 +843,18 @@ export default function App() {
                   <span>Hasil Linear Scan</span>
                 </h5>
               </div>
-              <div className="overflow-x-auto">
+              {/* DESKTOP VIEW - TABLE */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-[#1b322d] text-[#ffc72c] font-bold text-xs uppercase bg-black/25">
                       <th className="p-4">ID</th>
                       <th className="p-4">Nama Barang</th>
-                      <th class="p-4">Kategori</th>
-                      <th class="p-4">Jenis</th>
-                      <th class="p-4">Detail Lokasi</th>
-                      <th class="p-4">Tanggal Lapor</th>
-                      <th class="p-4">Status</th>
+                      <th className="p-4">Kategori</th>
+                      <th className="p-4">Jenis</th>
+                      <th className="p-4">Detail Lokasi</th>
+                      <th className="p-4">Tanggal Lapor</th>
+                      <th className="p-4">Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -773,6 +891,59 @@ export default function App() {
                     )}
                   </tbody>
                 </table>
+              </div>
+
+              {/* MOBILE VIEW - CARDS */}
+              <div className="block md:hidden divide-y divide-[#1b322d]/40">
+                {searchResults.length === 0 ? (
+                  <p className="p-8 text-center text-gray-500 text-sm">
+                    Gunakan scan di atas untuk melacak barang.
+                  </p>
+                ) : (
+                  searchResults.map((x, idx) => {
+                    const isClaimed = x.status === 'Sudah Diambil';
+                    const isMatched = x.status === 'Ditemukan/Matched';
+                    return (
+                      <div key={x.id_barang || idx} className="p-4 space-y-3 bg-[#11201d]/10 hover:bg-[#11201d]/30 transition">
+                        <div className="flex justify-between items-start gap-2">
+                          <span className="font-mono font-extrabold text-xs text-[#ffc72c] bg-[#1a2e2a] px-2.5 py-0.5 rounded border border-[#ffc72c]/20">
+                            {x.id_barang}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${isClaimed ? 'text-emerald-400 bg-emerald-950/40 border-emerald-900/30' : isMatched ? 'text-yellow-400 bg-yellow-950/40 border-yellow-900/30' : 'text-red-400 bg-red-950/40 border-red-900/30'}`}>
+                            {isClaimed ? '🟢 Diambil' : isMatched ? '🟡 Matched' : '🔴 Belum Diambil'}
+                          </span>
+                        </div>
+                        
+                        <div>
+                          <p className="text-white font-extrabold text-sm">{x.nama_barang}</p>
+                          <div className="flex flex-wrap gap-2 mt-1.5">
+                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md border border-[#1b322d]/40">
+                              {x.kategori}
+                            </span>
+                            <span className={`text-[10px] font-bold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-md border border-[#1b322d]/40 ${x.jenis_laporan === 'Kehilangan' ? 'text-sky-400' : 'text-emerald-400'}`}>
+                              Laporan: {x.jenis_laporan}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="bg-black/20 p-2.5 rounded-lg border border-[#1b322d]/40 text-xs text-gray-300 space-y-1 font-medium">
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Lokasi:</span>
+                            <span>{x.lokasi_ditemukan_atau_hilang}</span>
+                          </div>
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Tanggal:</span>
+                            <span className="font-mono text-gray-400">{x.tanggal}</span>
+                          </div>
+                          <div className="flex">
+                            <span className="text-gray-500 w-16 shrink-0 font-bold">Pelapor:</span>
+                            <span>{x.nama_pelapor} {x.kontak && `(${x.kontak})`}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </div>
@@ -812,22 +983,22 @@ export default function App() {
               <div className="space-y-8 flex-1 flex flex-col">
                 
                 {/* Admin Sub Navigation */}
-                <div className="flex space-x-2 border-b border-[#1b322d] pb-px">
+                <div className="flex space-x-2 border-b border-[#1b322d] pb-px overflow-x-auto whitespace-nowrap scrollbar-none">
                   <button 
                     onClick={() => setAdminSubTab('serah-terima')} 
-                    className={`px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'serah-terima' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
+                    className={`shrink-0 px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'serah-terima' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
                   >
                     🤝 Formulir Serah Terima
                   </button>
                   <button 
                     onClick={() => { setAdminSubTab('audit-logs'); muatAuditLogs(); }} 
-                    className={`px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'audit-logs' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
+                    className={`shrink-0 px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'audit-logs' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
                   >
                     📜 Riwayat Serah Terima & Log
                   </button>
                   <button 
                     onClick={() => setAdminSubTab('ubah-password')} 
-                    className={`px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'ubah-password' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
+                    className={`shrink-0 px-5 py-3 border-b-2 font-bold text-sm transition ${adminSubTab === 'ubah-password' ? 'border-[#ffc72c] text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
                   >
                     ⚙️ Pengaturan Sandi
                   </button>
@@ -904,10 +1075,12 @@ export default function App() {
 
                         <div>
                           <h6 className="text-xs font-bold text-[#ffc72c] uppercase mb-3">Tabel Inventaris Yang Sudah Diserahkan</h6>
-                          <div className="overflow-x-auto border border-[#1b322d]/60 rounded-xl">
+                          
+                          {/* DESKTOP VIEW - TABLE */}
+                          <div className="hidden md:block overflow-x-auto border border-[#1b322d]/60 rounded-xl">
                             <table className="w-full text-left text-sm border-collapse">
                               <thead>
-                                <tr class="border-b border-[#1b322d] text-[#ffc72c] font-bold text-xs uppercase bg-[#0d1a18]">
+                                <tr className="border-b border-[#1b322d] text-[#ffc72c] font-bold text-xs uppercase bg-[#0d1a18]">
                                   <th className="p-4">ID</th>
                                   <th className="p-4">Nama Barang</th>
                                   <th className="p-4">Penerima (NIM)</th>
@@ -935,6 +1108,41 @@ export default function App() {
                                 )}
                               </tbody>
                             </table>
+                          </div>
+
+                          {/* MOBILE VIEW - CARDS */}
+                          <div className="block md:hidden border border-[#1b322d]/60 rounded-xl divide-y divide-[#1b322d]/20 overflow-hidden bg-[#142421]/40">
+                            {inventaris.filter(x => x.status === 'Sudah Diambil').length === 0 ? (
+                              <p className="p-4 text-center text-gray-500 text-xs">
+                                Belum ada riwayat penyerahan barang secara sah.
+                              </p>
+                            ) : (
+                              inventaris.filter(x => x.status === 'Sudah Diambil').map((c, i) => (
+                                <div key={c.id_barang || i} className="p-4 space-y-2 text-xs">
+                                  <div className="flex justify-between items-center bg-[#0d1a18]/40 -mx-4 -mt-4 p-3 border-b border-[#1b322d]/20">
+                                    <span className="font-mono font-extrabold text-[#ffc72c]">{c.id_barang}</span>
+                                    <span className="text-[10px] text-emerald-400 font-bold bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-900/30">Diserahkan</span>
+                                  </div>
+                                  <div className="pt-2">
+                                    <p className="text-white font-extrabold text-xs">{c.nama_barang}</p>
+                                  </div>
+                                  <div className="bg-black/20 p-2.5 rounded-lg border border-[#1b322d]/40 text-xs text-gray-300 space-y-1 mt-1 font-medium">
+                                    <div className="flex">
+                                      <span className="text-gray-500 w-24 shrink-0 font-bold">Penerima:</span>
+                                      <span className="text-emerald-400">{c.penerima} ({c.nim_penerima})</span>
+                                    </div>
+                                    <div className="flex">
+                                      <span className="text-gray-500 w-24 shrink-0 font-bold">Tgl Ambil:</span>
+                                      <span className="font-mono text-gray-400">{c.tanggal_ambil || 'N/A'}</span>
+                                    </div>
+                                    <div className="flex">
+                                      <span className="text-gray-500 w-24 shrink-0 font-bold">Pelapor Awal:</span>
+                                      <span>{c.nama_pelapor} {c.kontak && `(${c.kontak})`}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))
+                            )}
                           </div>
                         </div>
                       </div>
